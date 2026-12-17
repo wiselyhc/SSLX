@@ -4,23 +4,26 @@ A static, browser-based archive for exploring the supplied South Sudan history r
 
 ## Run locally
 
-The archive data is fetched as JSON, so serve the repository over HTTP rather than opening `index.html` directly:
+Install the dependencies and run Vite so the app can resolve its Supabase client:
 
 ```bash
-python3 -m http.server 8000
+npm ci
+npm run dev
 ```
 
-Then visit <http://localhost:8000>. No build step, package install, backend, or account is required. Search, filters, timeline, and bookmarks work in the browser. Optional profile details and saved articles are stored locally in the current browser only. Article-image lookup uses Wikimedia Commons when the browser can reach it; the archive itself remains readable if that service is unavailable.
+Then visit the local URL printed by Vite (usually <http://localhost:5173>). Copy `.env.example` to `.env.local` and fill in the Supabase Project URL and public anon/publishable key to enable accounts and cross-device bookmark sync. Without those settings the site falls back to local-only profiles and saved articles. See [docs/supabase-setup.md](docs/supabase-setup.md) for Supabase, GitHub, migration, and Pages setup. Article-image lookup uses Wikimedia Commons when the browser can reach it; the archive remains readable if that service is unavailable.
 
 ## Project layout
 
 ```text
 index.html                  Page markup
 assets/css/styles.css       Site styles
-assets/js/app.js            Archive loading, search, filters, timeline, modals
+assets/js/app.js            Archive, account, search, filters, and timeline logic
 data/manifest.json          Folder list and expected record counts
 data/events/*.json          Records grouped by their supplied folder field
+supabase/migrations/        Profiles/bookmarks tables and RLS policies
 scripts/validate_data.py    Standard-library data integrity check
+.github/workflows/pages.yml GitHub Pages production build/deploy
 ```
 
 The page loads all JSON groups at startup so full-text search works across the complete archive. The source data is roughly 36 MB, so initial loading may take a moment on a slow connection.
@@ -39,4 +42,4 @@ The check verifies manifest counts, record structure, unique record IDs, folder 
 - Some records have no structured sources, and the original data includes repeated display codes/titles. The site keeps the supplied records intact rather than inventing citations or changing historical claims.
 - Some 2027-dated records are forward-looking plans or projections published in 2026, not accounts of events that have already happened. The full year filter includes all years represented in record dates; the annual timeline remains focused on 2011–2026.
 - Wikimedia Commons images are search results, not verified illustrations of an article. Check relevance, attribution, and the item-specific license before reuse.
-- This is a static prototype, not a publishing or account system. There is no server-side identity, editorial workflow, or synchronized storage.
+- The article archive remains static and public. Supabase is used only for optional account profiles and saved articles; it does not provide an editorial workflow or accept user-submitted history.

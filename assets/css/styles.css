@@ -26,3 +26,9 @@
 @media(max-width:680px){.toolbar{grid-template-columns:1fr}.toolbar label:first-child{grid-column:auto}.search-row{gap:8px}.search-row .button{justify-content:center;min-height:46px}.resultline{align-items:flex-start}.resultline .ghost{max-width:48%;text-align:right;line-height:1.4}.card-meta{flex-wrap:wrap}.modal-backdrop{align-items:end;padding:0}.modal{max-height:94dvh;width:100%;border-radius:14px 14px 0 0}.modal-head{position:sticky;top:0;z-index:2;background:var(--paper)}.signin{padding:20px!important}.load-more{width:100%}}
 @media(min-width:681px) and (max-width:1040px){.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
+
+.auth-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.auth-actions[hidden]{display:none}
+#authFields[hidden]{display:none}
+#profileForm [hidden]{display:none!important}
+.account-status{min-height:1.4em;margin:10px 0 0;color:#5d554b;font-size:12px;line-height:1.5}
