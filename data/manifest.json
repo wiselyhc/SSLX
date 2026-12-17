@@ -1,0 +1,75 @@
+{
+  "total": 5000,
+  "files": [
+    {
+      "path": "events/folder-2011.json",
+      "folder": "folder-2011",
+      "count": 16
+    },
+    {
+      "path": "events/folder-civilwars.json",
+      "folder": "folder-civilwars",
+      "count": 23
+    },
+    {
+      "path": "events/folder-counties-cities.json",
+      "folder": "folder-counties-cities",
+      "count": 199
+    },
+    {
+      "path": "events/folder-institutions-infra.json",
+      "folder": "folder-institutions-infra",
+      "count": 153
+    },
+    {
+      "path": "events/folder-kingdoms.json",
+      "folder": "folder-kingdoms",
+      "count": 5
+    },
+    {
+      "path": "events/folder-peoples-languages.json",
+      "folder": "folder-peoples-languages",
+      "count": 82
+    },
+    {
+      "path": "events/folder-politicians.json",
+      "folder": "folder-politicians",
+      "count": 191
+    },
+    {
+      "path": "events/folder-post2012.json",
+      "folder": "folder-post2012",
+      "count": 27
+    },
+    {
+      "path": "events/folder-pre1955.json",
+      "folder": "folder-pre1955",
+      "count": 18
+    },
+    {
+      "path": "events/folder-scams.json",
+      "folder": "folder-scams",
+      "count": 6
+    },
+    {
+      "path": "events/folder-sports-arts-diaspora.json",
+      "folder": "folder-sports-arts-diaspora",
+      "count": 123
+    },
+    {
+      "path": "events/folder-timeline-2012-2026.json",
+      "folder": "folder-timeline-2012-2026",
+      "count": 4081
+    },
+    {
+      "path": "events/folder-tribes.json",
+      "folder": "folder-tribes",
+      "count": 64
+    },
+    {
+      "path": "events/folder-women-children.json",
+      "folder": "folder-women-children",
+      "count": 12
+    }
+  ]
+}
