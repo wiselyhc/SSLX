@@ -224,6 +224,6 @@ $('#signoutBtn').addEventListener('click',async()=>{
  storage.set('profile',null);localBookmarks.clear();storage.set('bookmarks',[]);bookmarks=new Set();setProfile();renderArticles();setAccountStatus('Local profile and local saved articles cleared.');
 });
 await initializeSupabaseAccount();
-$('#metricCount').textContent=EVENTS.length.toLocaleString();$('#checkCount').textContent=EVENTS.length.toLocaleString();$('#footerCount').textContent=`${EVENTS.length.toLocaleString()} supplied entries`;buildYears();renderArticles();renderTimeline();setProfile();
+$('#metricCount').textContent=EVENTS.length.toLocaleString();$('#footerCount').textContent=`${EVENTS.length.toLocaleString()} supplied entries`;buildYears();renderArticles();renderTimeline();setProfile();
 }
 startArchiveApp().catch(error=>console.error('Archive app could not start:',error));
