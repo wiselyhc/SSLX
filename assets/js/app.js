@@ -64,7 +64,7 @@ async function toggleBookmark(e){
    if(result.error)throw result.error;
   }catch(error){wasSaved?bookmarks.add(e.id):bookmarks.delete(e.id);toast(`Could not sync saved article: ${error.message}`)}
  }
- $('#savedCount').textContent=bookmarks.size;renderArticles();renderHomeResults($('#homeSearch').value)
+ $('#savedCount').textContent=bookmarks.size;renderArticles();renderHomeResults($('#homeSearch').value);renderAccountCenter()
 }
 function openArticle(e){$('#modalMeta').textContent=`${e.date||'Undated'} · ${e.location||e.place||'South Sudan'} · ${e.people||'Archive entry'}`;$('#modalTitle').textContent=e.title;$('#visualTitle').textContent=e.title;const raw=e.body||e.summary||'No extended text supplied.';let safeBody=esc(raw);if(e.citationStatus==='research-draft'&&e.sources?.length)safeBody=safeBody.replace(/\[(\d+)\]/g,(m,n)=>Number(n)<=e.sources.length?`<a class="inline-cite" href="#source-${n}" aria-label="Go to source ${n}">[${n}]</a>`:m);$('#modalBody').innerHTML=safeBody;const sourceBox=$('#articleSources');sourceBox.replaceChildren();if(e.sources?.length){sourceBox.style.display='block';const h=document.createElement('strong');h.textContent=`Sources & citations (${e.sources.length})`;sourceBox.append(h);const ol=document.createElement('ol');ol.style.cssText='margin:10px 0 0;padding-left:21px';e.sources.forEach((s,i)=>{const li=document.createElement('li');li.id=`source-${i+1}`;li.style.cssText='margin:8px 0;line-height:1.5;scroll-margin-top:90px';const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=`[${i+1}] ${s.title}`;li.append(a);ol.append(li)});sourceBox.append(ol);$('#citationStatus').textContent=e.citationStatus==='research-draft'?'Citation markers in this research draft link to the sources below. Editorial review is still required.':'Selected sources are attached to this legacy entry, but its full text has not been checked sentence by sentence.'}else{sourceBox.style.display='none';$('#citationStatus').textContent='No structured citations are attached to this legacy entry yet. Do not treat it as independently verified.'}$('#imageCredit').textContent='Searching Wikimedia Commons for a related image…';$('#imageSourceLink').replaceChildren();if(!$('#articleModal').classList.contains('open'))modalReturnFocus=document.activeElement;$('#articleModal').classList.add('open');document.body.style.overflow='hidden';$('#modalClose').focus();loadCommonsImage(e)}
 let modalReturnFocus=null;function closeModal(){const wasOpen=$('#articleModal').classList.contains('open');$('#articleModal').classList.remove('open');document.body.style.overflow='';if(wasOpen&&modalReturnFocus?.isConnected)modalReturnFocus.focus();modalReturnFocus=null}
@@ -92,17 +92,73 @@ function refreshAccountDialog(){
  $('#updatePasswordBtn').hidden=!passwordRecovery;
  $('#signoutBtn').hidden=supabaseConfigured&&!supabaseUser;
  if(!supabaseConfigured){
-  $('#profileNotice').textContent='Supabase is not configured in this build. Your profile and saved articles stay in this browser only.';
+  $('#profileNotice').textContent='Browse the public archive freely. Your optional profile and saved articles stay on this device until Supabase is configured.';
  }else if(passwordRecovery){
   $('#profileNotice').textContent='Choose a new password for your account.';
  }else if(supabaseUser){
-  $('#profileNotice').textContent=`Signed in as ${supabaseUser.email||'your account'}. Saved articles sync to your Supabase account.`;
+  $('#profileNotice').textContent='Your account is connected. Saved articles sync across your signed-in devices.';
   $('#signoutBtn').textContent='Sign out';
  }else{
-  $('#profileNotice').textContent='Sign in to sync saved articles across devices, or create a new account. Email verification may be required.';
+  $('#profileNotice').textContent='Browse publicly, or sign in to sync saved articles across devices.';
  }
+ renderAccountCenter();
 }
 function setAccountStatus(message){$('#accountStatus').textContent=message||''}
+function renderAccountSavedList(node,entries,compact=false){
+ node.replaceChildren();
+ if(!entries.length){
+  const empty=document.createElement('div');empty.className='account-empty';
+  const title=document.createElement('strong');title.textContent='Nothing saved yet';
+  const copy=document.createElement('p');copy.textContent='Use the star on an article to keep it in your reading shelf.';
+  const browse=document.createElement('button');browse.type='button';browse.className='account-text-link';browse.textContent='Browse archive ↗';browse.addEventListener('click',()=>{closeProfileDialog();changeTab('articles')});
+  empty.append(title,copy,browse);node.append(empty);return;
+ }
+ entries.forEach(entry=>{
+  const card=document.createElement('article');card.className=`account-saved-item${compact?' compact':''}`;
+  const top=document.createElement('div');top.className='account-saved-item-top';
+  const tag=document.createElement('span');tag.textContent=entry.eraLabel||entry.era||'Archive entry';
+  const remove=document.createElement('button');remove.type='button';remove.className='account-remove-saved';remove.textContent='★';remove.setAttribute('aria-label',`Remove ${entry.title} from saved articles`);remove.addEventListener('click',()=>{void toggleBookmark(entry)});
+  top.append(tag,remove);
+  const title=document.createElement('button');title.type='button';title.className='account-saved-title';title.textContent=entry.title;title.addEventListener('click',()=>{closeProfileDialog();openArticle(entry)});
+  const summary=document.createElement('p');summary.textContent=entry.summary||'Open this archive entry to read the full record.';
+  const meta=document.createElement('small');meta.textContent=`${entry.date||'Date not specified'} · ${entry.location||entry.place||'South Sudan'}`;
+  card.append(top,title,summary,meta);node.append(card);
+ });
+}
+function renderAccountCenter(){
+ const preview=$('#accountPreviewList'), savedList=$('#accountSavedList');
+ if(!preview||!savedList)return;
+ const savedEntries=[...bookmarks].map(id=>EVENTS.find(entry=>entry.id===id)).filter(Boolean);
+ const count=savedEntries.length,name=supabaseUser?(accountDisplayName||supabaseUser.email||'Member'):(storage.get('profile',{})?.name||'Guest');
+ $('#accountSavedTotal').textContent=count.toLocaleString();$('#accountCatalogTotal').textContent=EVENTS.length.toLocaleString();
+ $('#sidebarSavedCount').textContent=count.toLocaleString();$('#savedPanelCount').textContent=`${count} saved`;
+ $('#accountSavedCaption').textContent=count?`${count} saved entr${count===1?'y':'ies'} in your private reading shelf.`:'Your saved list is private to your account.';
+ $('#accountSidebarName').textContent=name;
+ $('#accountSidebarState').textContent=supabaseUser?'SUPABASE SYNC':supabaseConfigured?'SIGN IN TO SYNC':'LOCAL ONLY';
+ $('#accountEmail').textContent=supabaseUser?.email||'No account connected';
+ $('#signoutBtn').textContent=supabaseUser?'Sign out':'Clear local data';
+ const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase()||'G';
+ $('#accountAvatar').textContent=initials;
+ $('#accountWelcomeTitle').textContent=supabaseUser?`Welcome back, ${name.split(' ')[0]}`:'Your archive, at a glance';
+ $('#accountSyncTitle').textContent=supabaseUser?'Synced to Supabase':supabaseConfigured?'Sign in to sync':'This device only';
+ $('#accountSyncDescription').textContent=supabaseUser?'Your saved list is attached to your account and follows you across devices.':supabaseConfigured?'Sign in or create an account to sync saved articles across devices.':'Saved articles are stored only in this browser until account sync is configured.';
+ $('#accountSyncDot').classList.toggle('connected',Boolean(supabaseUser));
+ $('#accountSyncAction').textContent=supabaseUser?'Manage account ↗':supabaseConfigured?'Sign in or create account ↗':'Profile settings ↗';
+ $('#accountPrivacyTitle').textContent=supabaseUser?'Private account data':'Public archive, private choices';
+ $('#accountPrivacyCopy').textContent=supabaseUser?'Your saved articles are tied to your signed-in account. Row-level security restricts those records to you. Never put a service-role key in the site.':'Anyone can browse the archive. Saved articles remain in this browser until you configure and sign in to Supabase.';
+ renderAccountSavedList(preview,savedEntries.slice(0,3),true);
+ renderAccountSavedList(savedList,savedEntries,false);
+}
+function changeAccountTab(tab){
+ const target=$(`#accountPanel${tab[0].toUpperCase()}${tab.slice(1)}`);
+ if(!target)return;
+ document.querySelectorAll('.account-panel').forEach(panel=>panel.classList.toggle('active',panel===target));
+ document.querySelectorAll('#accountNav [data-account-tab]').forEach(button=>{
+  const active=button.dataset.accountTab===tab;button.classList.toggle('active',active);
+  if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ });
+ target.scrollIntoView({block:'nearest'});
+}
 async function loadSupabaseAccount(user){
  const nextId=user?.id||null;
  if(nextId===loadedUserId)return true;
@@ -120,7 +176,7 @@ async function loadSupabaseAccount(user){
   if(savedError)throw savedError;
   accountDisplayName=profile?.display_name||supabaseUser.user_metadata?.display_name||'';
   bookmarks=new Set((saved||[]).map(row=>row.article_id));
-  setProfile();renderArticles();return true;
+  setProfile();renderArticles();renderAccountCenter();return true;
  }catch(error){
   loadedUserId=undefined;
   setAccountStatus(`Signed in, but archive sync failed: ${error.message}`);
@@ -137,12 +193,12 @@ async function initializeSupabaseAccount(){
   await loadSupabaseAccount(data.session?.user||null);
   supabase.auth.onAuthStateChange((event,session)=>{
    queueMicrotask(()=>{
-    if(event==='PASSWORD_RECOVERY'){passwordRecovery=true;refreshAccountDialog();$('#profileModal').classList.add('open');$('#profilePassword').focus();setAccountStatus('Enter your new password below.');}
+    if(event==='PASSWORD_RECOVERY'){passwordRecovery=true;refreshAccountDialog();$('#profileModal').classList.add('open');changeAccountTab('settings');$('#profilePassword').focus();setAccountStatus('Enter your new password below.');}
     if(event==='SIGNED_OUT')passwordRecovery=false;
     void loadSupabaseAccount(session?.user||null);
    });
   });
-  if(passwordRecovery){$('#profileModal').classList.add('open');$('#profilePassword').focus();setAccountStatus('Enter your new password below.');}
+  if(passwordRecovery){$('#profileModal').classList.add('open');changeAccountTab('settings');$('#profilePassword').focus();setAccountStatus('Enter your new password below.');}
  }catch(error){
   setAccountStatus(`Supabase connection could not be initialized: ${error.message}`);
  }
@@ -158,12 +214,12 @@ async function authenticate(action){
    if(!name){setAccountStatus('Add a display name before creating your account.');$('#profileName').focus();return}
    const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:window.location.href.split('#')[0]}});
    if(error)throw error;
-   if(data.session){const synced=await loadSupabaseAccount(data.user);setAccountStatus(synced?'Account created and signed in.':'Account created, but saved-article sync needs attention.')}
+   if(data.session){const synced=await loadSupabaseAccount(data.user);changeAccountTab('overview');setAccountStatus(synced?'Account created and signed in.':'Account created, but saved-article sync needs attention.')}
    else setAccountStatus('Account created. Check your email to verify it, then sign in here.');
   }else{
    const {data,error}=await supabase.auth.signInWithPassword({email,password});
    if(error)throw error;
-   const synced=await loadSupabaseAccount(data.user);setAccountStatus(synced?'Signed in. Your saved articles are synced.':'Signed in, but saved-article sync needs attention.');
+   const synced=await loadSupabaseAccount(data.user);changeAccountTab('overview');setAccountStatus(synced?'Signed in. Your saved articles are synced.':'Signed in, but saved-article sync needs attention.');
   }
  }catch(error){setAccountStatus(error.message||'Authentication failed. Check the project settings and try again.')}
 }
@@ -187,13 +243,16 @@ function closeProfileDialog(){
 }
 $('#profileBtn').addEventListener('click',()=>{
  profileReturnFocus=document.activeElement;setAccountStatus('');
- $('#profileModal').classList.add('open');
+ $('#profileModal').classList.add('open');changeAccountTab(supabaseConfigured&&!supabaseUser?'settings':'overview');
  $('#profileName').value=supabaseUser?accountDisplayName:(storage.get('profile',{})?.name||'');
  $('#profileEmail').value=supabaseUser?.email||'';$('#profilePassword').value='';
  refreshAccountDialog();
  (supabaseConfigured&&!supabaseUser?$('#profileEmail'):$('#profileName')).focus();
 });
 $('#profileClose').addEventListener('click',closeProfileDialog);
+$('#accountNav').addEventListener('click',e=>{const button=e.target.closest('[data-account-tab]');if(button)changeAccountTab(button.dataset.accountTab)});
+document.querySelectorAll('[data-account-tab]').forEach(button=>{if(!button.closest('#accountNav'))button.addEventListener('click',()=>changeAccountTab(button.dataset.accountTab))});
+document.querySelectorAll('[data-account-go]').forEach(button=>button.addEventListener('click',()=>{closeProfileDialog();changeTab(button.dataset.accountGo)}));
 $('#profileModal').addEventListener('click',e=>{if(e.target.id==='profileModal')closeProfileDialog()});
 $('#profileForm').addEventListener('submit',e=>{
  e.preventDefault();if(supabaseConfigured)return;
