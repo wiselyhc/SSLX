@@ -1,5 +1,5 @@
 # Supabase CLI configuration; the dashboard integration reads ./migrations from this directory.
-project_id = "gipbaadxkwjpxrvldkp"
+project_id = "gipbaadxkjwpxrvlvdkp"
 
 [functions.edit-request-mail]
 verify_jwt = true
