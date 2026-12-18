@@ -44,9 +44,6 @@ select option:checked { background: #e8e2d8; color: #111; }
 select option:hover { background: #f1e9df; }
 .filter-fields select.control,
 .account-settings-grid select.control { width: 100%; }
-.language-control select,
-#languageSelect { width: auto; min-width: 92px; min-height: 36px; padding: 7px 32px 7px 12px; border-radius: 999px; font-size: 11px; background-position: right 11px center,center; }
-#languageSelect option { font-size: 12px; }
 .filter-popover,
 .article-options-menu {
   border: 1px solid rgba(255,255,255,.9);
@@ -58,14 +55,10 @@ select option:hover { background: #f1e9df; }
 .article-options-menu button:hover { background: rgba(217,35,31,.08); }
 html[dir="rtl"] select,
 html[dir="rtl"] select.control { padding-right: 14px; padding-left: 42px; background-position: left 14px center,center; }
-html[dir="rtl"] .language-control select,
-html[dir="rtl"] #languageSelect { padding-right: 12px; padding-left: 32px; background-position: left 11px center,center; }
-@media (max-width: 760px) { .language-control select,#languageSelect { min-width: 80px; } }
 @media (prefers-reduced-motion: reduce) { select,select.control { transition: none; } }
 
 /* All selects are mirrored into this custom listbox so the opened menu is glass too. */
 .glass-select { position: relative; width: 100%; min-width: 0; }
-.language-control .glass-select { width: auto; }
 .glass-select-native { display: none !important; }
 .glass-select-trigger {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -107,12 +100,9 @@ html[dir="rtl"] #languageSelect { padding-right: 12px; padding-left: 32px; backg
 .glass-select-option:disabled { opacity: .45; cursor: not-allowed; }
 .filter-field { display: grid; gap: 6px; min-width: 0; }
 .filter-field>label { display: block; color: var(--muted); font: 750 9px ui-monospace,monospace; letter-spacing: .12em; text-transform: uppercase; }
-.language-control .glass-select-trigger { width: auto; min-width: 92px; min-height: 36px; padding: 7px 11px; border-radius: 999px; font-size: 11px; }
-.language-control .glass-select-menu { right: 0; left: auto; min-width: 165px; }
 html[dir="rtl"] .glass-select-menu { right: 0; left: auto; }
 html[dir="rtl"] .glass-select-trigger,html[dir="rtl"] .glass-select-option { text-align: right; }
 html[dir="rtl"] .glass-select-option:hover,html[dir="rtl"] .glass-select-option:focus-visible { transform: translateX(-2px); }
-@media(max-width:760px) { .language-control .glass-select-trigger { min-width: 80px; } }
 @media(prefers-reduced-motion:reduce) { .glass-select-trigger,.glass-select-chevron,.glass-select-option { transition: none; } }
 
 /* Replace the site's red focus box with a neutral glass focus halo. */
