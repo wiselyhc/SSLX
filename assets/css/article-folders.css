@@ -28,7 +28,21 @@
 .folder-culture{--folder-deep:#302441;--folder-accent:#91647b;--folder-light:#d2ae84}
 .folder-politics{--folder-deep:#17232c;--folder-accent:#345d82;--folder-light:#bd5148}
 .folder-women{--folder-deep:#422b3c;--folder-accent:#b64f52;--folder-light:#d9a884}
-@media(max-width:900px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-shelf-head{align-items:flex-start;flex-direction:column;gap:8px}.collection-shelf-head p{max-width:620px}}
-@media(max-width:560px){.collection-shelf{padding:24px 20px 10px}.collection-grid{gap:10px}.folder-visual{min-height:174px;border-radius:18px}.folder-back{inset:15px 6px 10px;border-radius:15px}.folder-back:before{top:-13px;left:14px;height:33px}.folder-face{inset:48px 0 0;border-radius:16px}.folder-copy{right:52px;bottom:19px;left:14px;gap:4px}.folder-label{display:-webkit-box;overflow:hidden;font-size:12px;line-height:1.05;text-overflow:ellipsis;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2}.folder-count{font-size:7px}.folder-open{right:9px;bottom:9px;width:34px;height:34px;border-radius:11px;font-size:16px}}
-@media(max-width:360px){.collection-grid{grid-template-columns:minmax(0,1fr)}.folder-visual{min-height:190px}.folder-label{font-size:15px}}
+.folder-saved{--folder-deep:#171a22;--folder-accent:#473955;--folder-light:#bc514c}
+.collection-view[hidden],.collection-shelf[hidden]{display:none!important}
+.collection-view-head{display:flex;align-items:center;gap:18px;padding:22px clamp(20px,6vw,82px) 4px}
+.collection-view-head>div{display:grid;gap:5px}
+.collection-view-head h3{margin:0;font-size:clamp(23px,3vw,34px);line-height:1;letter-spacing:-.065em}
+.collection-back{flex:none;min-height:40px;padding:8px 13px;border:1px solid rgba(60,54,45,.16);border-radius:999px;background:rgba(255,255,255,.45);transition:background .18s ease,box-shadow .18s ease}
+.collection-back:hover{background:rgba(255,255,255,.78);box-shadow:0 0 18px rgba(217,35,31,.1)}
+.home-featured{padding:30px clamp(20px,6vw,82px) 12px;border-top:1px solid rgba(60,54,45,.1)}
+.home-featured-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.home-featured-head h2{margin:7px 0 0;font-size:clamp(30px,4vw,48px);line-height:.95;letter-spacing:-.075em;text-transform:uppercase}
+.home-featured-head .button{flex:none;min-height:40px;padding:10px 13px;border-radius:999px}
+.home-featured-grid.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 0 0}
+.home-featured-grid .article-card{min-height:220px}
+.search-toolbar{scroll-margin-top:100px}
+@media(max-width:900px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-shelf-head{align-items:flex-start;flex-direction:column;gap:8px}.collection-shelf-head p{max-width:620px}.home-featured-grid.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.collection-shelf{padding:24px 20px 10px}.collection-grid{gap:10px}.folder-visual{min-height:174px;border-radius:18px}.folder-back{inset:15px 6px 10px;border-radius:15px}.folder-back:before{top:-13px;left:14px;height:33px}.folder-face{inset:48px 0 0;border-radius:16px}.folder-copy{right:52px;bottom:19px;left:14px;gap:4px}.folder-label{display:-webkit-box;overflow:hidden;font-size:12px;line-height:1.05;text-overflow:ellipsis;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2}.folder-count{font-size:7px}.folder-open{right:9px;bottom:9px;width:34px;height:34px;border-radius:11px;font-size:16px}.collection-view-head{align-items:flex-start;flex-direction:column;gap:10px;padding:18px 20px 4px}.home-featured{padding:25px 20px 8px}.home-featured-head{align-items:flex-start;flex-direction:column}.home-featured-head .button{width:100%;justify-content:center}.home-featured-grid.cards{gap:9px}.home-featured-grid .article-card{min-height:200px;padding:13px}}
+@media(max-width:360px){.collection-grid{grid-template-columns:minmax(0,1fr)}.home-featured-grid.cards{grid-template-columns:minmax(0,1fr)}.folder-visual{min-height:190px}.folder-label{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.folder-visual,.folder-back,.folder-face,.folder-open{transition:none}}
