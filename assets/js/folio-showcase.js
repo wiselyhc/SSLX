@@ -264,7 +264,7 @@ export function createFolioShowcase({ root, entries, getBookmarks, onSave, onRea
   if (selected.length !== 10) return null;
   const runway = root.closest('#folioRunway');
   const field = $(root, '#folioField');
-  const state = { entries:selected, active:0, spread:0, scrollFrame:0, static:false, busy:false, readerOpen:false, overviewOpen:false, readerIndex:0, readerSpread:0, returnFocus:null, bodyOverflow:'', drag:null, dragTurned:false, lastProgress:0, easedProgress:0 };
+  const state = { entries:selected, active:0, spread:0, scrollFrame:0, static:false, busy:false, readerOpen:false, overviewOpen:false, readerIndex:0, readerSpread:0, returnFocus:null, bodyOverflow:'', drag:null, dragTurned:false, lastProgress:0 };
   paint(root, selected, false);
   const isMobile = () => matchMedia('(max-width: 767px)').matches;
   const isReduced = () => Boolean(getReducedMotion()) || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -369,8 +369,8 @@ export function createFolioShowcase({ root, entries, getBookmarks, onSave, onRea
       const local=itemPosition-index,fly=smooth((local+.2)/.85),exit=smooth((local-.82)/.24),side=(index%2?1:-1)*(rtl()?-1:1);
       const rx=(index%3-1)*8*(1-fly)+1.3*fly+side*2*exit,ry=side*12*(1-fly)-2.5*fly+side*16*exit,rz=side*4*(1-fly)+side*5*exit;
       const activeShift=Math.min(window.innerWidth*.1,$('#folioStage',root).clientWidth*.12),x=side*(27+(index%4)*6)*(1-fly)+(rtl()?-activeShift:activeShift)*fly+side*45*exit,y=((index%5)-2)*11*(1-fly)+15*exit,z=(-240-(index%5)*70)*(1-fly)+120*fly-280*exit;
-      const scale=.64+.36*fly-.18*exit,opacity=Math.max(.16,.32+.68*fly-.76*exit),blur=(1-fly)*3.8+exit*2;
-      card.style.setProperty('--folio-x',`${x}vw`);card.style.setProperty('--folio-y',`${y}vh`);card.style.setProperty('--folio-z',`${z}px`);card.style.setProperty('--folio-rx',`${rx}deg`);card.style.setProperty('--folio-ry',`${ry}deg`);card.style.setProperty('--folio-rz',`${rz}deg`);card.style.setProperty('--folio-scale',String(scale));card.style.setProperty('--folio-opacity',String(opacity));card.style.setProperty('--folio-blur',`${blur}px`);
+      const scale=.64+.36*fly-.18*exit,opacity=Math.max(.16,.32+.68*fly-.76*exit);
+      card.style.setProperty('--folio-x',`${x}vw`);card.style.setProperty('--folio-y',`${y}vh`);card.style.setProperty('--folio-z',`${z}px`);card.style.setProperty('--folio-rx',`${rx}deg`);card.style.setProperty('--folio-ry',`${ry}deg`);card.style.setProperty('--folio-rz',`${rz}deg`);card.style.setProperty('--folio-scale',String(scale));card.style.setProperty('--folio-opacity',String(opacity));
       setCardSpread(card,spreadIndex,spreadFraction,index===active);
     });
   };
@@ -388,10 +388,10 @@ export function createFolioShowcase({ root, entries, getBookmarks, onSave, onRea
       }
       const bounds=runway.getBoundingClientRect();updateRailVisibility(bounds);
       if(isReduced()){setSpread(state.spread,1);return}
-      const available=Math.max(1,runway.offsetHeight-window.innerHeight),target=clamp(-bounds.top/available),delta=target-state.easedProgress;
-      state.easedProgress=Math.abs(delta)<.001?target:state.easedProgress+delta*.36;
-      renderMotion(state.easedProgress);
-      if(Math.abs(target-state.easedProgress)>.0015)scheduleScroll();
+      const available=Math.max(1,runway.offsetHeight-window.innerHeight),target=clamp(-bounds.top/available);
+      // Mirror the current scroll position in the same animation frame. Native scrolling
+      // supplies the easing; a second easing loop here makes the folios lag and shimmer.
+      renderMotion(target);
     });
   }
   const closeOverlay = (which, restore=true) => {
