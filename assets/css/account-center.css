@@ -44,7 +44,7 @@
 .account-summary-card .account-card-heading{color:#d0ccc5}
 .account-summary-card h4{font-size:20px}
 .account-summary-card>p{color:#c9c5bd}
-.account-summary-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:19px 0 12px}
+.account-summary-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:19px 0 12px}
 .account-summary-stats div{min-width:0;padding:10px 8px;border:1px solid #ffffff28;border-radius:11px;background:#ffffff12}
 .account-summary-stats strong{display:block;overflow-wrap:anywhere;font-size:clamp(16px,1.8vw,24px);line-height:1;letter-spacing:-.06em}
 .account-summary-stats span{display:block;margin-top:6px;color:#dedbd4;font:700 7px/1.35 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
