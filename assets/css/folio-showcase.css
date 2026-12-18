@@ -102,3 +102,8 @@ html[dir="rtl"] .folio-turn-leaf{right:50%;left:auto;transform-origin:right cent
 .folio-tick[aria-current="true"] .folio-tick-title{opacity:0;transform:translateX(5px)}
 .folio-tick[aria-current="true"]:hover .folio-tick-title,.folio-tick[aria-current="true"]:focus-visible .folio-tick-title{opacity:1;transform:none}
 @media(max-width:767px){#panel-home>.folio-runway{margin-top:0}.folio-live-lockup{display:none}}
+
+/* Keep the paper stack on the compositor; avoid per-frame blur and floating transforms. */
+.folio-card{filter:none;transition:none}
+.folio-card:not(.is-active){filter:blur(.8px)}
+.folio-card:not(.is-active){animation:none!important;translate:none!important}
