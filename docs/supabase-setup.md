@@ -97,6 +97,7 @@ Deploy from the repository root using the Supabase CLI connected to your project
 ```bash
 supabase db push
 supabase functions deploy edit-request-mail
+supabase functions deploy account-delete
 supabase secrets set ADMIN_EMAIL=editor@example.org RESEND_API_KEY=re_your_key EMAIL_FROM='South Sudan Archive <archive@your-verified-domain.example>'
 ```
 

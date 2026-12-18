@@ -3,3 +3,6 @@ project_id = "gipbaadxkjwpxrvlvdkp"
 
 [functions.edit-request-mail]
 verify_jwt = true
+
+[functions.account-delete]
+verify_jwt = true

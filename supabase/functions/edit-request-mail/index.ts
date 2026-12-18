@@ -49,7 +49,9 @@ Deno.serve(async(req)=>{
  }
  if(action==='admin_list'){
   if(!adminEmail||user.email?.toLowerCase()!==adminEmail)return json({error:'Admin access required'},403);
-  const {data,error}=await serviceClient.from('edit_requests').select('id,user_id,article_id,article_title,proposed_correction,reason_and_sources,status,admin_note,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(200);
+  const status=String(payload.status||'pending');if(!['pending','all','approved','rejected'].includes(status))return json({error:'Invalid review filter'},400);
+  let query=serviceClient.from('edit_requests').select('id,user_id,article_id,article_title,proposed_correction,reason_and_sources,status,admin_note,created_at');if(status!=='all')query=query.eq('status',status);
+  const {data,error}=await query.order('created_at',{ascending:status==='pending'}).limit(200);
   if(error)return json({error:'Could not load requests'},500);return json({requests:data||[]});
  }
  if(action==='admin_review'){
