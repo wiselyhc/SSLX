@@ -1,5 +1,5 @@
 /* Theme collections styled as luminous, glass-front archive folders. */
-.collection-shelf{padding:30px clamp(20px,6vw,82px) 14px}
+.collection-shelf{padding:30px clamp(20px,6vw,82px) 14px;scroll-margin-top:100px}
 .search-toolbar{scroll-margin-top:100px}
 .collection-shelf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:15px}
 .collection-shelf-head h3{margin:7px 0 0;font-size:clamp(23px,3vw,34px);line-height:1;letter-spacing:-.065em}
@@ -7,15 +7,23 @@
 .collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .collection-folder{display:block;width:100%;min-width:0;padding:0;border:0;border-radius:22px;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
 .folder-visual{position:relative;display:block;min-height:204px;overflow:hidden;isolation:isolate;border-radius:22px;transition:transform .22s ease,filter .22s ease}
-.folder-back{position:absolute;inset:17px 8px 12px;border:1px solid rgba(255,255,255,.55);border-radius:18px;background:linear-gradient(135deg,var(--folder-deep),var(--folder-accent) 58%,var(--folder-light));box-shadow:0 12px 24px rgba(17,17,17,.17);transition:box-shadow .22s ease}
+.folder-back{position:absolute;z-index:0;inset:17px 8px 12px;border:1px solid rgba(255,255,255,.55);border-radius:18px;background:linear-gradient(135deg,var(--folder-deep),var(--folder-accent) 58%,var(--folder-light));box-shadow:0 12px 24px rgba(17,17,17,.17);transition:box-shadow .22s ease}
 .folder-back:before{position:absolute;top:-15px;left:17px;width:48%;height:39px;border:1px solid rgba(255,255,255,.5);border-bottom:0;border-radius:13px 13px 0 0;background:linear-gradient(135deg,var(--folder-deep),var(--folder-accent));content:""}
 .folder-back:after{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 20% 26%,rgba(255,255,255,.52),transparent 37%),linear-gradient(125deg,transparent 22%,rgba(255,255,255,.2) 40%,transparent 56%);content:"";mix-blend-mode:screen}
-.folder-face{position:absolute;inset:55px 0 0;border:1px solid rgba(255,255,255,.86);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.54) 48%,rgba(247,245,239,.78));box-shadow:0 16px 28px rgba(17,17,17,.13),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);clip-path:polygon(0 0,35% 0,46% 16%,100% 16%,100% 100%,0 100%);transition:background .22s ease,box-shadow .22s ease}
+.folder-files{position:absolute;z-index:1;inset:0;pointer-events:none}
+.folder-file{position:absolute;display:grid;align-content:start;gap:3px;overflow:hidden;padding:7px 9px 6px;border:1px solid rgba(255,255,255,.84);border-radius:13px 13px 6px 6px;box-shadow:0 8px 17px rgba(17,17,17,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.folder-file-primary{top:2px;left:28%;z-index:2;width:53%;height:99px;transform:rotate(-2deg);background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(247,245,239,.9) 72%,rgba(255,255,255,.77))}
+.folder-file-secondary{top:9px;right:7%;z-index:1;width:31%;height:84px;transform:rotate(4deg);background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.66)),radial-gradient(circle at 70% 30%,var(--folder-light),var(--folder-accent))}
+.folder-file-type{overflow:hidden;color:var(--red);font:800 clamp(5px,.45vw,6.5px)/1.2 ui-monospace,monospace;letter-spacing:.1em;text-overflow:ellipsis;white-space:nowrap}
+.folder-file-title{display:-webkit-box;overflow:hidden;color:#25231f;font:700 clamp(6.5px,.6vw,8.5px)/1.12 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.015em;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.folder-file-meta{overflow:hidden;color:#706b64;font:600 clamp(5px,.4vw,6px)/1.2 ui-monospace,monospace;letter-spacing:.04em;text-overflow:ellipsis;white-space:nowrap}
+.folder-file-secondary .folder-file-title{-webkit-line-clamp:1}
+.folder-face{position:absolute;z-index:2;inset:55px 0 0;border:1px solid rgba(255,255,255,.86);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.54) 48%,rgba(247,245,239,.78));box-shadow:0 16px 28px rgba(17,17,17,.13),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);clip-path:polygon(0 0,35% 0,46% 16%,100% 16%,100% 100%,0 100%);transition:background .22s ease,box-shadow .22s ease}
 .folder-face:after{position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.38),transparent 42%,rgba(255,255,255,.15));content:"";pointer-events:none}
-.folder-copy{position:absolute;right:65px;bottom:24px;left:20px;z-index:2;display:grid;gap:5px}
+.folder-copy{position:absolute;right:65px;bottom:24px;left:20px;z-index:4;display:grid;gap:5px}
 .folder-label{overflow:hidden;font-size:clamp(13px,1.45vw,17px);font-weight:780;letter-spacing:-.045em;text-overflow:ellipsis;white-space:nowrap}
 .folder-count{color:#5e5a55;font:700 8px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
-.folder-open{position:absolute;right:13px;bottom:13px;z-index:3;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(17,17,17,.16);border-radius:13px;background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.72);backdrop-filter:blur(12px);font-size:19px;transition:background .2s ease,color .2s ease,transform .2s ease}
+.folder-open{position:absolute;right:13px;bottom:13px;z-index:5;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(17,17,17,.16);border-radius:13px;background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.72);backdrop-filter:blur(12px);font-size:19px;transition:background .2s ease,color .2s ease,transform .2s ease}
 .collection-folder:hover .folder-visual{transform:translateY(-4px);filter:drop-shadow(0 10px 14px rgba(17,17,17,.12))}
 .collection-folder:hover .folder-back{box-shadow:0 19px 30px rgba(17,17,17,.22)}
 .collection-folder:hover .folder-face{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.62) 48%,rgba(247,245,239,.86));box-shadow:0 18px 34px rgba(17,17,17,.16),inset 0 1px 0 #fff}
