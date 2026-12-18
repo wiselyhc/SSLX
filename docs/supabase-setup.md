@@ -79,7 +79,7 @@ A signed-in reader can open an article, choose **More options → Suggest an edi
 Apply the new migration after reviewing it:
 
 ```text
-supabase/migrations/20261217010000_edit_requests.sql
+supabase/migrations/20261218010723_edit_requests.sql
 ```
 
 It creates a private request queue with row-level security, per-user submission throttles (10 pending and 20 submissions per 24 hours), and no client-side permission to change review status. Only the server-side Edge Function can perform moderation; it checks the signed-in user's email against `ADMIN_EMAIL` before listing or reviewing requests. Do not add an admin/service-role key or `VITE_ADMIN_EMAIL` to the frontend.
