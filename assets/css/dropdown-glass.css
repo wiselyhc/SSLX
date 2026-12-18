@@ -1,0 +1,91 @@
+/* Shared liquid-glass skin for every native select and every custom dropdown surface. */
+select,
+select.control {
+  min-height: 44px;
+  padding: 10px 42px 10px 14px;
+  border: 1px solid rgba(255, 255, 255, .86);
+  border-radius: 13px;
+  background-color: rgba(255, 255, 255, .62);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2377736c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, rgba(255,255,255,.44), rgba(255,255,255,0) 58%);
+  background-repeat: no-repeat;
+  background-position: right 14px center, center;
+  background-size: 15px 15px, 100% 100%;
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 8px 22px rgba(24,20,15,.08);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  cursor: pointer;
+}
+select:hover,
+select.control:hover {
+  border-color: rgba(255,255,255,.98);
+  background-color: rgba(255,255,255,.8);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 3px rgba(217,35,31,.045), 0 10px 28px rgba(24,20,15,.12), 0 0 22px rgba(217,35,31,.09);
+}
+select:focus,
+select:focus-visible,
+select.control:focus,
+select.control:focus-visible {
+  outline: 2px solid rgba(217,35,31,.68);
+  outline-offset: 2px;
+  border-color: rgba(255,255,255,.98);
+  background-color: rgba(255,255,255,.84);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(217,35,31,.09), 0 12px 30px rgba(24,20,15,.13), 0 0 24px rgba(217,35,31,.11);
+}
+select:disabled,
+select.control:disabled { opacity: .56; cursor: not-allowed; }
+select option,
+select optgroup {
+  background: #f7f5ef;
+  color: #171614;
+  font: 500 13px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+select option:checked { background: #e8e2d8; color: #111; }
+select option:hover { background: #f1e9df; }
+.filter-fields select.control,
+.account-settings-grid select.control { width: 100%; }
+.language-control select,
+#languageSelect {
+  width: auto;
+  min-width: 92px;
+  min-height: 36px;
+  padding: 7px 32px 7px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  background-position: right 11px center, center;
+}
+#languageSelect option { font-size: 12px; }
+/* The existing anchored filter and article-action menus share the same glass finish. */
+.filter-popover,
+.article-options-menu {
+  border: 1px solid rgba(255,255,255,.9);
+  background: linear-gradient(145deg, rgba(255,255,255,.86), rgba(247,245,239,.72));
+  box-shadow: 0 24px 70px rgba(17,17,17,.2), inset 0 1px 0 rgba(255,255,255,.96);
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+}
+.article-options-menu button:hover { background: rgba(217,35,31,.08); }
+html[dir="rtl"] select,
+html[dir="rtl"] select.control {
+  padding-right: 14px;
+  padding-left: 42px;
+  background-position: left 14px center, center;
+}
+html[dir="rtl"] .language-control select,
+html[dir="rtl"] #languageSelect {
+  padding-right: 12px;
+  padding-left: 32px;
+  background-position: left 11px center, center;
+}
+@media (max-width: 760px) {
+  .language-control select,
+  #languageSelect { min-width: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  select, select.control { transition: none; }
+}
