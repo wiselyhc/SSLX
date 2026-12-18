@@ -71,3 +71,33 @@ If Supabase is not configured, the site falls back to local-only profile/bookmar
 - The client uses only the Supabase public anon/publishable key. RLS policies restrict profile and saved-article rows to the signed-in user.
 - Keep the `service_role` key private. It bypasses RLS and must never be sent to a browser or stored in a `VITE_` variable.
 - Email/password auth and user-data sync are implemented, but this is not a full editorial CMS. It does not support user-submitted history, admin moderation, or public profile browsing.
+
+## 5. Correction requests and editorial review
+
+A signed-in reader can open an article, choose **More options → Suggest an edit**, and submit proposed wording plus an optional reason/source URL. Requests are private to their submitter, appear in Account Center → **Edit requests**, and are not published into the archive automatically. Approval records an editorial decision; an editor must separately make and verify any article change.
+
+Apply the new migration after reviewing it:
+
+```text
+supabase/migrations/20261218010723_edit_requests.sql
+```
+
+It creates a private request queue with row-level security, per-user submission throttles (10 pending and 20 submissions per 24 hours), and no client-side permission to change review status. Only the server-side Edge Function can perform moderation; it checks the signed-in user's email against `ADMIN_EMAIL` before listing or reviewing requests. Do not add an admin/service-role key or `VITE_ADMIN_EMAIL` to the frontend.
+
+Deploy the `edit-request-mail` Edge Function and configure its **server-side Supabase secrets** (Project Settings → Edge Functions → Secrets, or `supabase secrets set`):
+
+- `ADMIN_EMAIL` — the exact administrator account email allowed to review.
+- `RESEND_API_KEY` — Resend API key for server-to-server email.
+- `EMAIL_FROM` — optional sender string, for example `South Sudan Archive <archive@your-verified-domain.example>`. Verify the sending domain with Resend first. If omitted, the function uses Resend's onboarding test sender, which is only suitable for test-mode recipients.
+
+The function also needs Supabase's standard `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` Edge Function environment values. Supabase supplies these in deployed Edge Functions; never copy the service-role value into this repository, a `VITE_` variable, or the static website. Configure secrets before expecting email. The app reports when provider delivery cannot be confirmed; queued requests remain saved even if email is not configured or fails. Resend sending is external and cannot be verified from this repository alone.
+
+Deploy from the repository root using the Supabase CLI connected to your project:
+
+```bash
+supabase db push
+supabase functions deploy edit-request-mail
+supabase secrets set ADMIN_EMAIL=editor@example.org RESEND_API_KEY=re_your_key EMAIL_FROM='South Sudan Archive <archive@your-verified-domain.example>'
+```
+
+Use your actual project-linked CLI session and verified sender. The final secrets command sends values to your Supabase project; do not paste those values into chat or commit them. After deployment, sign in as the configured administrator and open Account Center → Edit requests. The admin queue only appears after the Edge Function confirms that account is authorized. The admin email receives a notice of new suggestions; submitters receive decision email after approval/rejection when the provider is configured.
